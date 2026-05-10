@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: SmartBudget
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smartbudget
+    username: smartbudget
+    password: smartbudget
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  flyway:
+    enabled: true

@@ -1,0 +1,10 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    container_name: smartBudget-postgres
+    environment:
+      - 'POSTGRES_DB=smartbudget'
+      - 'POSTGRES_PASSWORD=smartbudget'
+      - 'POSTGRES_USER=smartbudget'
+    ports:
+      - '5432:5432'
