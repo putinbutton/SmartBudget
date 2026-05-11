@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -41,7 +42,23 @@ public class AuthServiceTest {
         verify(userRepository).save(any(AppUser.class));
         verify(passwordEncoder).encode("password12!");
     }
+    @Test
+    @DisplayName("Błąd rejestracji - email istnieje")
+    void shouldNotRegisterUserWhenEmailAlreadyExists() {
+        RegisterRequest request = new RegisterRequest(
+                "test@example.com",
+                "password12!",
+                "Kamil"
+        );
 
+        when(userRepository.existsByEmail("test@example.com")).thenReturn(true);
 
+        assertThatThrownBy(() -> authService.register(request))
+                .isInstanceOf(RuntimeException.class)
+                .hasMessage("Email already exists");
+
+        verify(userRepository, never()).save(any());
+        verify(passwordEncoder, never()).encode(any());
+    }
 
 }

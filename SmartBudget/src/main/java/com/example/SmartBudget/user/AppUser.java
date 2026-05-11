@@ -8,19 +8,21 @@ import java.time.Instant;
 @Entity
 @Table(name = "app_users")
 @NoArgsConstructor (access = AccessLevel.PROTECTED)
-@RequiredArgsConstructor
 @Getter
 public class AppUser {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @NonNull
     private String email;
-    @NonNull
     private String passwordHash;
-    @NonNull
     private String firstName;
     private Instant createdAt;
 
+    public AppUser(@NonNull String email, @NonNull String passwordHash, @NonNull String firstName, Instant createdAt) {
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.firstName = firstName;
+        this.createdAt = Instant.now();
+    }
 }
