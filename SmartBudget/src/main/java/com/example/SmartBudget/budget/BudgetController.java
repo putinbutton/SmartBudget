@@ -25,7 +25,10 @@ public class BudgetController {
     }
 
     @GetMapping
-    public ResponseEntity<List<BudgetResponse>> findAll() {
-        return ResponseEntity.ok(budgetService.findAll());
+    public ResponseEntity<List<BudgetResponse>> findAll() {return ResponseEntity.ok(budgetService.findAll()); }
+
+    @GetMapping("/status")
+    public ResponseEntity<List<BudgetStatusResponse>> getStatus (@RequestParam int year, @RequestParam int month) {
+        return ResponseEntity.ok(budgetService.getStatus(year, month));
     }
 }

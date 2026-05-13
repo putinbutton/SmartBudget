@@ -27,6 +27,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/reports/monthly").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/budgets").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/budgets").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/budgets/status").permitAll()
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated()
 
